@@ -15,10 +15,9 @@ add_executable(cscreensaver
     src/module_manager.c
     src/renderer.c
     src/modules/meteor.c
-    src/modules/matrix_rain.c
+    src/modules/matrix.c
     src/wayland_integration.c
     src/wayland_layer_shell.c
-    src/niri_integration.c
     src/toml/tomlc17.c
 )
 

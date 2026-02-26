@@ -11,7 +11,6 @@
 #include "core.h"
 #include "renderer.h"
 #include "module_manager.h"
-#include "modules/matrix_rain.h"
 #include "wayland_integration.h"
 #include "wayland_layer_shell.h"
 #include <stdio.h>

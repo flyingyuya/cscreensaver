@@ -14,9 +14,8 @@
 #include "config.h"
 #include "module_manager.h"
 #include "modules/meteor.h"
-#include "modules/matrix_rain.h"
+#include "modules/matrix.h"
 #include "wayland_integration.h"
-#include "niri_integration.h"
 
 /**
  * @brief 查找配置文件
@@ -195,15 +194,7 @@ int main(int argc, char* argv[]) {
             printf("[INFO] Layer-shell integration enabled\n");
         }
         wayland_disable_screenshot();
-        
-        /* 检测并初始化 Niri 特定支持 */
-        printf("\n");
-        if (niri_is_available()) {
-            printf("[INFO] Niri window manager detected\n");
-            niri_setup_screensaver();
-        } else {
-            printf("[INFO] Other Wayland compositor detected\n");
-        }
+
     } else {
         printf("[INFO] Running on non-Wayland display (X11 or other)\n");
     }
@@ -212,7 +203,7 @@ int main(int argc, char* argv[]) {
     /* 初始化模块管理器 */
     module_manager_init();
     module_manager_register("meteor_shower", meteor_get_module());
-    module_manager_register("matrix_rain", matrix_rain_get_module());
+    module_manager_register("matrix_rain", matrix_get_module());
     module_manager_list();
 
     /* 初始化 SDL 和窗口 */
@@ -264,7 +255,6 @@ int main(int argc, char* argv[]) {
     config_cleanup(&app_config);
     module_manager_cleanup();
     wayland_cleanup();
-    niri_cleanup();
 
     printf("\n========================================\n");
     printf("  Program exited normally\n");

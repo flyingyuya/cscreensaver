@@ -1,6 +1,6 @@
 /**
- * @file modules/matrix_rain.h
- * @brief Header files for matrix_rain.c
+ * @file modules/matrix.h
+ * @brief Header files for matrix.c
  * @author Fei binyu (flyingyuya@163.com)
  * @date 2026-02-02
  * 
@@ -40,6 +40,6 @@ typedef struct {
  * @brief 获取黑客帝国雨模块的 VisualModule 接口实现
  * @return VisualModule* 模块指针
  */
-VisualModule* matrix_rain_get_module(void);
+VisualModule* matrix_get_module(void);
 
 #endif // MATRIX_RAIN_H

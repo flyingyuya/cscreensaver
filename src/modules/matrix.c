@@ -1,5 +1,5 @@
 /**
- * @file modules/matrix_rain.c
+ * @file modules/matrix.c
  * @brief Matrix Rain visual module
  * @author Fei binyu (flyingyuya@163.com)
  * @date 2026-02-02
@@ -7,7 +7,7 @@
  * Green characters falling vertically to simulate the digital rain in the Matrix (refer to the cmatrix project).
  */
 
-#include "matrix_rain.h"
+#include "matrix.h"
 #include "../config.h"
 #include <stdlib.h>
 #include <stdio.h>
@@ -63,12 +63,12 @@ static void free_matrix(void) {
 /**
  * @brief 初始化模块
  */
-static void matrix_rain_init(const AppConfig* app_cfg) {
+static void matrix_init(const AppConfig* app_cfg) {
     /* 从配置中获取窗口尺寸 */
     if (app_cfg) {
         window_width = app_cfg->window.width;
         window_height = app_cfg->window.height;
-        SDL_Log("[INFO] Matrix Rain config: window=%dx%d", window_width, window_height);
+        SDL_Log("[INFO] Matrix config: window=%dx%d", window_width, window_height);
     }
 
     /* 计算网格尺寸 */
@@ -119,7 +119,7 @@ static void matrix_rain_init(const AppConfig* app_cfg) {
 
     update_counter = 0;
     initialized = true;
-    SDL_Log("[INFO] Matrix Rain module initialized (grid: %dx%d)", grid_cols, grid_rows);
+    SDL_Log("[INFO] Matrix module initialized (grid: %dx%d)", grid_cols, grid_rows);
 
 #ifdef USE_SDL_TTF
     /* 尝试初始化 SDL_ttf */
@@ -138,7 +138,7 @@ static void matrix_rain_init(const AppConfig* app_cfg) {
             matrix_font = TTF_OpenFont(font_paths[i], (int)char_height);
             if (matrix_font) {
                 use_ttf = true;
-                SDL_Log("[SUCCESS] Matrix Rain loaded font: %s", font_paths[i]);
+                SDL_Log("[SUCCESS] Matrix loaded font: %s", font_paths[i]);
                 break;
             }
         }
@@ -154,7 +154,7 @@ static void matrix_rain_init(const AppConfig* app_cfg) {
 /**
  * @brief 更新模块
  */
-static void matrix_rain_update(double delta_time) {
+static void matrix_update(double delta_time) {
     (void)delta_time;
     
     update_counter++;
@@ -236,17 +236,17 @@ static void matrix_rain_update(double delta_time) {
 /**
  * @brief 渲染模块
  */
-static void matrix_rain_render(SDL_Renderer* renderer) {
+static void matrix_render(SDL_Renderer* renderer) {
     static bool first_render = true;
     if (first_render) {
 #ifdef USE_SDL_TTF
         if (use_ttf && matrix_font) {
-            SDL_Log("[INFO] Matrix Rain rendering: TTF FONT");
+            SDL_Log("[INFO] Matrix rendering: TTF FONT");
         } else {
-            SDL_Log("[INFO] Matrix Rain rendering: RECTANGLES  (fallback)");
+            SDL_Log("[INFO] Matrix rendering: RECTANGLES  (fallback)");
         }
 #else
-        SDL_Log("[INFO] Matrix Rain rendering: RECTANGLES (no SDL_ttf)");
+        SDL_Log("[INFO] Matrix rendering: RECTANGLES (no SDL_ttf)");
 #endif
         first_render = false;
     }
@@ -336,7 +336,7 @@ static void matrix_rain_render(SDL_Renderer* renderer) {
 /**
  * @brief 清理模块
  */
-static void matrix_rain_cleanup(void) {
+static void matrix_cleanup(void) {
 #ifdef USE_SDL_TTF
     if (matrix_font) {
         TTF_CloseFont(matrix_font);
@@ -350,13 +350,13 @@ static void matrix_rain_cleanup(void) {
     
     free_matrix();
     initialized = false;
-    SDL_Log("[INFO] Matrix Rain module cleaned up");
+    SDL_Log("[INFO] Matrix module cleaned up");
 }
 
 /**
  * @brief 事件处理
  */
-static void matrix_rain_handle_event(SDL_Event* event) {
+static void matrix_handle_event(SDL_Event* event) {
     (void)event;
     /* 暂不处理事件 */
 }
@@ -364,15 +364,15 @@ static void matrix_rain_handle_event(SDL_Event* event) {
 /**
  * @brief 导出模块接口
  */
-static VisualModule matrix_rain_module = {
-    .name = "Matrix Rain",
-    .init = matrix_rain_init,
-    .update = matrix_rain_update,
-    .render = matrix_rain_render,
-    .cleanup = matrix_rain_cleanup,
-    .handle_event = matrix_rain_handle_event,
+static VisualModule matrix_module = {
+    .name = "Matrix",
+    .init = matrix_init,
+    .update = matrix_update,
+    .render = matrix_render,
+    .cleanup = matrix_cleanup,
+    .handle_event = matrix_handle_event,
 };
 
-VisualModule* matrix_rain_get_module(void) {
-    return &matrix_rain_module;
+VisualModule* matrix_get_module(void) {
+    return &matrix_module;
 }

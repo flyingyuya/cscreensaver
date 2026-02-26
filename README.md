@@ -4,7 +4,7 @@ https://github.com/user-attachments/assets/379de6e2-7f0d-4281-92ed-e843f2c64915
 
 ## About
 
-A C course design assignment for school: design a simple screen saver.Currently only tested on ArchLinux, but there are still a lot of bugs on Wayland compositor.
+A C course design assignment for school: design a simple screen saver. Currently only tested on ArchLinux, but there are still a lot of bugs on Wayland compositor.
 
 ## Plan
 

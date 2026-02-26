@@ -14,6 +14,7 @@ System Aspects:
 - [ ] More shortcuts
 - [ ] Full support for Wayland compositor
 - [ ] Others
+
 Module Aspects:
 - [x] Meteor shower
 - [x] Matrix rain

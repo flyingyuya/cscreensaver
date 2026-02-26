@@ -90,5 +90,5 @@ or
 ```
 
 Shortcuts:
-- Toggle display module: Tab
-- Exit cscreensaver program: Esc
+- Toggle display module: `Tab`
+- Exit cscreensaver program: `Esc`

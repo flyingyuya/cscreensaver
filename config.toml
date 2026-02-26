@@ -1,0 +1,49 @@
+# C-Visualizer-Engine 配置文件
+# 本文件使用 TOML 格式，由 tomlc17 库解析
+
+[window]
+# 窗口尺寸（全屏时可能被忽略）
+width = 2560
+height = 1440
+
+# 是否全屏显示
+fullscreen = false
+
+# 窗口标题
+title = "cscreensaver"
+
+[visual]
+# 激活的视觉效果模块
+# 可选值: "meteor_shower", "matrix_rain" 等
+active_module = "meteor_shower"
+
+[meteor_shower]
+# 流星数量
+meteor_count = 12
+
+# 星星数量
+star_count = 100
+
+# 速度因子 (1.0 = 默认速度，2.0 = 2倍速)
+speed_factor = 1.0
+
+[matrix_rain]
+# 黑客帝国雨效果配置
+# 雨线数量（每条竖直的字符流）- 增加以铺满屏幕
+line_count = 60
+
+# 下落速度（像素/帧）
+fall_speed = 10.0
+
+# 生成新字符的概率 (0.0-1.0)
+spawn_probability = 0.3
+
+[effects]
+# 启用运动模糊（拖尾效果）
+enable_motion_blur = true
+
+# 运动模糊强度（1-255，越高=模糊越强）
+blur_alpha = 255
+
+# 启用光晕效果
+enable_bloom = true

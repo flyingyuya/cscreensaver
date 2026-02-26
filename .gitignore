@@ -1,0 +1,7 @@
+# Cmake build artifacts
+build
+bin
+
+.vscode
+
+docs

@@ -1,4 +1,4 @@
-# C-Visualizer-Engine 配置文件
+# cscreensaver 配置文件
 # 本文件使用 TOML 格式，由 tomlc17 库解析
 
 [window]

@@ -17,6 +17,8 @@
 #define DEFAULT_METEOR_NUM 12
 #define WINDOW_WIDTH 2560
 #define WINDOW_HEIGHT 1440
+#define STAR_SIZE 5
+#define METEOR_THICKNESS 3
 
 /* 模块的全局状态（静态变量，模块内私有） */
 static Star stars[200];     // 最多 200 颗星星
@@ -100,19 +102,30 @@ static void meteor_render(SDL_Renderer* renderer) {
             stars[i].brightness,
             255
         );
-        SDL_RenderPoint(renderer, stars[i].x, stars[i].y);
+        SDL_FRect star_rect = {
+            stars[i].x - (STAR_SIZE / 2.0f),
+            stars[i].y - (STAR_SIZE / 2.0f),
+            (float)STAR_SIZE,
+            (float)STAR_SIZE
+        };
+        SDL_RenderFillRect(renderer, &star_rect);
     }
 
     /* 绘制流星 */
     for (int i = 0; i < meteor_count; i++) {
         SDL_SetRenderDrawColor(renderer, 200, 200, 255, 255);  /* 淡蓝色 */
-        SDL_RenderLine(
-            renderer,
-            meteors[i].x,
-            meteors[i].y,
-            meteors[i].x - meteors[i].length,
-            meteors[i].y - meteors[i].length
-        );
+        int half = METEOR_THICKNESS / 2;
+        for (int t = -half; t <= half; t++) {
+            float offset_x = (float)t;
+            float offset_y = (float)-t;
+            SDL_RenderLine(
+                renderer,
+                meteors[i].x + offset_x,
+                meteors[i].y + offset_y,
+                meteors[i].x - meteors[i].length + offset_x,
+                meteors[i].y - meteors[i].length + offset_y
+            );
+        }
     }
 }
 
